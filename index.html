@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My AWS Site</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .counter {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+        }
+        
+        #count {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            transition: 0.2s;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #a0aec0;
+        }
+        
+        @media (max-width: 600px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🚀 Successfully Deployed!</h1>
+        <p>This website is hosted on AWS Amplify via GitHub.</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>⚡ Fast</h3>
+                <p>Global CDN delivery</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Secure</h3>
+                <p>Automatic HTTPS</p>
+            </div>
+            <div class="feature">
+                <h3>🔄 Auto-Deploy</h3>
+                <p>Updates when GitHub changes</p>
+            </div>
+            <div class="feature">
+                <h3>💰 Free</h3>
+                <p>AWS Free Tier</p>
+            </div>
+        </div>
+        
+        <div class="counter">
+            <h2>Live Visitor Counter</h2>
+            <span id="count">0</span>
+            <div>
+                <button onclick="addVisitor()">➕ Add Visitor</button>
+                <button onclick="resetCounter()">🔄 Reset</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Deployed with AWS Amplify + GitHub</p>
+            <p>Cost: $0.00/month</p>
+        </div>
+    </div>
+    
+    <script>
+        // Load counter from browser storage
+        let count = localStorage.getItem('visitorCount') || 0;
+        document.getElementById('count').textContent = count;
+        
+        function addVisitor() {
+            count++;
+            localStorage.setItem('visitorCount', count);
+            updateCounter();
+        }
+        
+        function resetCounter() {
+            count = 0;
+            localStorage.setItem('visitorCount', count);
+            updateCounter();
+        }
+        
+        function updateCounter() {
+            const counter = document.getElementById('count');
+            counter.textContent = count;
+            counter.style.transform = 'scale(1.2)';
+            setTimeout(() => counter.style.transform = 'scale(1)', 300);
+        }
+        
+        // Auto-add visitor every 10 seconds for demo
+        setInterval(addVisitor, 10000);
+    </script>
+</body>
+</html>
